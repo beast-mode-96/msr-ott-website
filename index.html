@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MSR OTT - Protected by MSR 4096</title>
+<style>
+body{margin:0;font-family:system-ui,Arial,sans-serif;color:#fff;background:linear-gradient(135deg,#0f172a,#4c1d95 55%,#b45309);min-height:100vh}
+header,main{max-width:1100px;margin:auto;padding:24px}
+.glass{background:rgba(255,255,255,.12);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.25);border-radius:20px;padding:22px;margin:18px 0}
+.btn{display:inline-block;background:#f59e0b;color:#111;padding:12px 20px;border-radius:999px;font-weight:700;text-decoration:none;border:0;cursor:pointer}
+input[type=search]{width:100%;padding:14px;border-radius:12px;border:0;font-size:1rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px}
+video{width:100%;border-radius:16px;background:#000}
+.site-foot{max-width:1100px;margin:auto;padding:24px;opacity:.9}
+</style>
+</head>
+<body>
+<header>
+<h1>MSR OTT</h1>
+<p>Homepage-design OTT prototype, protected by MSR 4096. Licensed and owner-approved content only - no pirated content.</p>
+<a class="btn" href="https://msr-4096.pages.dev/signin">Sign in with device / fingerprint</a>
+</header>
+<main>
+<section class="glass" aria-label="Search">
+<h2>Search</h2>
+<input id="search" type="search" placeholder="Search movies, shows and categories" aria-label="Search">
+</section>
+<section class="glass" aria-label="Categories">
+<h2>Categories</h2>
+<div class="grid">
+<article class="glass"><h3>Movies</h3><button class="btn">Browse Movies</button></article>
+<article class="glass"><h3>Shows</h3><button class="btn">Browse Shows</button></article>
+<article class="glass"><h3>Live</h3><button class="btn">Browse Live</button></article>
+<article class="glass"><h3>Kids</h3><button class="btn">Browse Kids</button></article>
+</div>
+</section>
+<section class="glass" aria-label="Video player">
+<h2>Video player</h2>
+<video id="player" controls preload="metadata" aria-label="MSR OTT video player"></video>
+<p>Playback uses signed, expiring URLs after MSR 4096 sign-in. Continue watching will appear here.</p>
+</section>
+<section class="glass" aria-label="Admin upload preview">
+<h2>Admin upload preview</h2>
+<p>Admin upload preview note: owner-only upload, rights check and audit log are required before publishing. No pirated content is allowed.</p>
+<button class="btn" disabled>Admin upload (owner only)</button>
+</section>
+</main>
+<footer class="site-foot">MSR OTT - Protected by MSR 4096 - Licensed content only.</footer>
+<script>
+document.getElementById('search').addEventListener('input',function(e){console.log('search',e.target.value)});
+</script>
+</body>
+</html>
