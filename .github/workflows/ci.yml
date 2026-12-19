@@ -1,0 +1,22 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check index.html
+        run: |
+          test -f index.html
+          grep -q 'https://msr-4096.pages.dev/signin' index.html
+          grep -qi 'signin' index.html
+          grep -qi 'search' index.html
+          grep -qi 'player' index.html
+          count=$(grep -o '<footer' index.html | wc -l)
+          echo "footer count: $count"
+          test "$count" -eq 1
