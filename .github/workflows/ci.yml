@@ -14,9 +14,17 @@ jobs:
         run: |
           test -f index.html
           grep -q 'https://msr-4096.pages.dev/signin' index.html
-          grep -qi 'signin' index.html
+          grep -q 'Sign in with device / fingerprint' index.html
+          grep -q 'MSR 4096 session not connected yet' index.html
+          grep -q 'Prototype gate' index.html
+          grep -q 'real session verification runs in the private core' index.html
+          grep -q 'does not claim that you are signed in' index.html
+          grep -q 'there is no password route here' index.html
+          ! grep -q 'type="password"' index.html
           grep -qi 'search' index.html
+          grep -qi 'categories' index.html
           grep -qi 'player' index.html
+          grep -qi 'Admin upload preview' index.html
           count=$(grep -o '<footer' index.html | wc -l)
           echo "footer count: $count"
           test "$count" -eq 1
