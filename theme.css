@@ -1,0 +1,37 @@
+/* MSR OTT shared theme. This is the only stylesheet for the public website. */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+html, body { max-width: 100%; overflow-x: hidden; }
+body { margin: 0; font-family: Arial, sans-serif; background: #0b1020; color: #f4f6ff; line-height: 1.5; }
+a { color: #8ec5ff; }
+.navbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; padding: 16px 5%; background: #111936; border-bottom: 1px solid #26335f; }
+.brand { font-size: 24px; font-weight: bold; color: #ffffff; text-decoration: none; }
+.nav-links { display: flex; flex-wrap: wrap; gap: 8px 16px; }
+.nav-links a { min-height: 44px; display: inline-flex; align-items: center; text-decoration: none; }
+.nav-links a:hover, .nav-links a:focus-visible { text-decoration: underline; }
+main { width: min(1120px, 100%); margin: 0 auto; padding: 24px 5% 40px; }
+.hero, .card, .box { background: #151f3d; border: 1px solid #26335f; border-radius: 16px; padding: 24px; }
+.hero { margin-bottom: 24px; }
+.hero h1 { margin-top: 0; font-size: clamp(28px, 6vw, 44px); line-height: 1.15; }
+.badge { display: inline-block; padding: 6px 12px; border: 1px solid #8ec5ff; border-radius: 999px; color: #cfe6ff; }
+.button, button { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; padding: 10px 18px; border: 0; border-radius: 10px; background: #2f6fed; color: #ffffff; font: inherit; font-weight: bold; text-decoration: none; cursor: pointer; }
+.button:hover, button:hover { background: #2559c4; }
+.button:focus-visible, button:focus-visible, input:focus-visible, a:focus-visible { outline: 3px solid #ffd166; outline-offset: 2px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 16px; margin: 16px 0 28px; }
+.card h3, .box h2 { margin-top: 0; }
+.card[hidden] { display: none; }
+.card.is-selected { border-color: #ffd166; }
+.search-row { display: flex; flex-wrap: wrap; gap: 12px; }
+.search-row input { flex: 1 1 220px; min-width: 0; min-height: 44px; padding: 10px 14px; border: 1px solid #41538c; border-radius: 10px; background: #0b1020; color: #ffffff; font: inherit; }
+.status { min-height: 24px; margin: 14px 0 0; color: #cfe6ff; }
+.player-box { aspect-ratio: 16 / 9; display: grid; place-items: center; text-align: center; background: #050814; border: 1px dashed #41538c; border-radius: 12px; padding: 20px; margin-bottom: 16px; overflow-wrap: anywhere; }
+.footer { padding: 24px 5%; background: #111936; border-top: 1px solid #26335f; text-align: center; }
+.footer p { margin: 6px 0; }
+@media (max-width: 640px) {
+  .navbar { align-items: flex-start; flex-direction: column; }
+  .nav-links { width: 100%; }
+  main { padding: 16px 16px 32px; }
+  .hero, .card, .box { padding: 18px; border-radius: 12px; }
+  .search-row { flex-direction: column; }
+  .search-row .button, .search-row button, .hero .button { width: 100%; }
+}
