@@ -28,3 +28,36 @@ jobs:
           count=$(grep -o '<footer' index.html | wc -l)
           echo "footer count: $count"
           test "$count" -eq 1
+      - name: check_theme
+        run: |
+          test -f theme.css
+          css_count=$(find . -name '*.css' -not -path './.git/*' | wc -l)
+          echo "css file count: $css_count"
+          test "$css_count" -eq 1
+          for page in *.html; do
+            echo "checking $page"
+            grep -q 'href="theme.css"' "$page"
+            grep -q 'name="viewport"' "$page"
+            grep -q 'width=device-width, initial-scale=1' "$page"
+            if grep -Eiq '<style([ >])' "$page"; then echo "style block found in $page"; exit 1; fi
+            if grep -Eiq '[[:space:]]style[[:space:]]*=' "$page"; then echo "inline style found in $page"; exit 1; fi
+            nav_count=$(grep -o '<nav' "$page" | wc -l)
+            footer_count=$(grep -o '<footer' "$page" | wc -l)
+            echo "navbar count: $nav_count, footer count: $footer_count"
+            test "$nav_count" -eq 1
+            test "$footer_count" -eq 1
+          done
+          grep -q 'overflow-x: hidden' theme.css
+          grep -q 'box-sizing: border-box' theme.css
+          grep -q 'grid-template-columns: repeat(auto-fit' theme.css
+          grep -q 'minmax(min(220px, 100%), 1fr)' theme.css
+          grep -q '@media (max-width: 640px)' theme.css
+          grep -q '.navbar' theme.css
+          grep -q '.footer' theme.css
+          grep -q 'id="search-form"' index.html
+          grep -q 'data-browse=' index.html
+          grep -q 'id="play-button"' index.html
+          grep -q 'id="admin-button"' index.html
+          grep -q 'aria-live="polite"' index.html
+          ! grep -qi 'disabled' index.html
+          echo "check_theme passed: one theme.css, no inline style, no style block, one navbar, one footer, phone-size rules present"
