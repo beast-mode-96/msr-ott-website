@@ -2,59 +2,109 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MSR OTT - Protected by MSR 4096</title>
-<style>
-body{margin:0;font-family:system-ui,Arial,sans-serif;color:#fff;background:linear-gradient(135deg,#0f172a,#4c1d95 55%,#b45309);min-height:100vh}
-header,main{max-width:1100px;margin:auto;padding:24px}
-.glass{background:rgba(255,255,255,.12);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.25);border-radius:20px;padding:22px;margin:18px 0}
-.btn{display:inline-block;background:#f59e0b;color:#111;padding:12px 20px;border-radius:999px;font-weight:700;text-decoration:none;border:0;cursor:pointer}
-input[type=search]{width:100%;padding:14px;border-radius:12px;border:0;font-size:1rem}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px}
-video{width:100%;border-radius:16px;background:#000}
-.site-foot{max-width:1100px;margin:auto;padding:24px;opacity:.9}
-</style>
+<link rel="stylesheet" href="theme.css">
 </head>
 <body>
-<header>
+<nav class="navbar" aria-label="Main navigation">
+<a class="brand" href="#home">MSR OTT</a>
+<div class="nav-links">
+<a href="#home">Home</a>
+<a href="#search-section">Search</a>
+<a href="#categories">Categories</a>
+<a href="#player">Player</a>
+<a href="#admin">Admin</a>
+<a href="https://msr-4096.pages.dev/signin">Sign in</a>
+</div>
+</nav>
+<main id="home">
+<section class="hero" aria-labelledby="session-title">
+<p class="badge">Protected by MSR 4096</p>
 <h1>MSR OTT</h1>
 <p>Homepage-design OTT prototype, protected by MSR 4096. Licensed and owner-approved content only - no pirated content.</p>
-<a class="btn" href="https://msr-4096.pages.dev/signin">Sign in with device / fingerprint</a>
-</header>
-<main>
-<section class="glass" aria-labelledby="session-title">
 <h2 id="session-title">MSR 4096 session not connected yet</h2>
 <p>Prototype gate: real session verification runs in the private core. This public page does not claim that you are signed in, and there is no password route here.</p>
 <p>Use the MSR 4096 sign-in page with your device and fingerprint. Playback stays locked until the private core verifies a real session.</p>
-<a class="btn" href="https://msr-4096.pages.dev/signin">Sign in with device / fingerprint</a>
+<p><a class="button" href="https://msr-4096.pages.dev/signin">Sign in with device / fingerprint</a></p>
 </section>
-<section class="glass" aria-label="Search">
-<h2>Search</h2>
+<section class="box" id="search-section" aria-labelledby="search-title">
+<h2 id="search-title">Search</h2>
+<form class="search-row" id="search-form">
 <input id="search" type="search" placeholder="Search movies, shows and categories" aria-label="Search">
+<button type="submit">Search</button>
+</form>
+<p class="status" id="search-status" aria-live="polite">Search filters the category boxes below. No catalogue is connected yet.</p>
 </section>
-<section class="glass" aria-label="Categories">
-<h2>Categories</h2>
+<section id="categories" aria-labelledby="categories-title">
+<h2 id="categories-title">Categories</h2>
 <div class="grid">
-<article class="glass"><h3>Movies</h3><button class="btn">Browse Movies</button></article>
-<article class="glass"><h3>Shows</h3><button class="btn">Browse Shows</button></article>
-<article class="glass"><h3>Live</h3><button class="btn">Browse Live</button></article>
-<article class="glass"><h3>Kids</h3><button class="btn">Browse Kids</button></article>
+<article class="card" data-category="movies"><h3>Movies</h3><p>Licensed movies will appear here after sign-in.</p><button type="button" data-browse="Movies">Browse Movies</button></article>
+<article class="card" data-category="shows"><h3>Shows</h3><p>Licensed shows will appear here after sign-in.</p><button type="button" data-browse="Shows">Browse Shows</button></article>
+<article class="card" data-category="live"><h3>Live</h3><p>Licensed live channels will appear here after sign-in.</p><button type="button" data-browse="Live">Browse Live</button></article>
+<article class="card" data-category="kids"><h3>Kids</h3><p>Family-safe licensed titles will appear here after sign-in.</p><button type="button" data-browse="Kids">Browse Kids</button></article>
 </div>
+<p class="status" id="category-status" aria-live="polite">Choose a category to see its honest status.</p>
 </section>
-<section class="glass" aria-label="Video player">
-<h2>Video player</h2>
-<video id="player" controls preload="metadata" aria-label="MSR OTT video player"></video>
+<section class="box" id="player" aria-labelledby="player-title">
+<h2 id="player-title">Video player</h2>
+<div class="player-box"><p>Playback is locked. MSR 4096 session not connected yet.</p></div>
 <p>Playback uses signed, expiring URLs after MSR 4096 sign-in. Continue watching will appear here.</p>
+<button type="button" id="play-button">Play</button>
+<p class="status" id="player-status" aria-live="polite">Press Play to check playback status.</p>
 </section>
-<section class="glass" aria-label="Admin upload preview">
-<h2>Admin upload preview</h2>
-<p>Admin upload preview note: owner-only upload, rights check and audit log are required before publishing. No pirated content is allowed.</p>
-<button class="btn" disabled>Admin upload (owner only)</button>
+<section class="box" id="admin" aria-labelledby="admin-title">
+<h2 id="admin-title">Admin upload preview</h2>
+<p>Admin upload preview note: owner-only upload, rights check and audit log are required before publishing.</p>
+<button type="button" id="admin-button">Admin upload preview (owner only)</button>
+<p class="status" id="admin-status" aria-live="polite">Press the preview button to see the upload status. Nothing is uploaded from this public page.</p>
 </section>
 </main>
-<footer class="site-foot">MSR OTT - Protected by MSR 4096 - Licensed content only.</footer>
+<footer class="footer">
+<p>MSR OTT - Protected by MSR 4096 - Licensed content only.</p>
+<p><a href="#home">Back to top</a></p>
+</footer>
 <script>
-document.getElementById('search').addEventListener('input',function(e){console.log('search',e.target.value)});
+(function () {
+  var cards = Array.prototype.slice.call(document.querySelectorAll('[data-category]'));
+  var searchStatus = document.getElementById('search-status');
+  var categoryStatus = document.getElementById('category-status');
+  function filterCards(query) {
+    var q = query.trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function (card) {
+      var match = !q || card.textContent.toLowerCase().indexOf(q) !== -1;
+      card.hidden = !match;
+      if (match) { shown += 1; }
+    });
+    return shown;
+  }
+  document.getElementById('search-form').addEventListener('submit', function (event) {
+    event.preventDefault();
+    var query = document.getElementById('search').value;
+    var shown = filterCards(query);
+    searchStatus.textContent = query.trim()
+      ? shown + ' category box(es) match "' + query.trim() + '". No catalogue is connected yet, so no titles can be shown.'
+      : 'Type a word first, for example Movies. Search filters the category boxes below.';
+    document.getElementById('categories').scrollIntoView({ behavior: 'smooth' });
+  });
+  document.querySelectorAll('[data-browse]').forEach(function (button) {
+    button.addEventListener('click', function () {
+      var name = button.getAttribute('data-browse');
+      cards.forEach(function (card) {
+        card.classList.toggle('is-selected', card.getAttribute('data-category') === name.toLowerCase());
+        card.hidden = false;
+      });
+      categoryStatus.textContent = name + ' selected. No licensed ' + name.toLowerCase() + ' catalogue is connected yet, and playback stays locked until the private core verifies a real session.';
+    });
+  });
+  document.getElementById('play-button').addEventListener('click', function () {
+    document.getElementById('player-status').textContent = 'Playback cannot start: MSR 4096 session not connected yet. Sign in with device / fingerprint first; this page does not claim you are signed in.';
+  });
+  document.getElementById('admin-button').addEventListener('click', function () {
+    document.getElementById('admin-status').textContent = 'Preview only: owner-only upload is not connected on this public page. Nothing was uploaded. Rights check and audit log are required before publishing.';
+  });
+})();
 </script>
 </body>
 </html>
