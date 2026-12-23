@@ -3,108 +3,99 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MSR OTT - Protected by MSR 4096</title>
+<meta name="theme-color" content="#0b1020">
+<title>MSR OTT - Movies and Shows</title>
 <link rel="stylesheet" href="theme.css">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
 </head>
 <body>
 <nav class="navbar" aria-label="Main navigation">
 <a class="brand" href="#home">MSR OTT</a>
 <div class="nav-links">
 <a href="#home">Home</a>
-<a href="#search-section">Search</a>
-<a href="#categories">Categories</a>
+<a href="#catalogue">Browse</a>
+<a href="#originals">Originals</a>
+<a href="#licensed">Licensed</a>
 <a href="#player">Player</a>
-<a href="#admin">Admin</a>
 <a href="https://msr-4096.pages.dev/signin">Sign in</a>
 </div>
 </nav>
 <main id="home">
-<section class="hero" aria-labelledby="session-title">
-<p class="badge">Protected by MSR 4096</p>
-<h1>MSR OTT</h1>
-<p>Homepage-design OTT prototype, protected by MSR 4096. Licensed and owner-approved content only - no pirated content.</p>
-<h2 id="session-title">MSR 4096 session not connected yet</h2>
-<p>Prototype gate: real session verification runs in the private core. This public page does not claim that you are signed in, and there is no password route here.</p>
-<p>Use the MSR 4096 sign-in page with your device and fingerprint. Playback stays locked until the private core verifies a real session.</p>
-<p><a class="button" href="https://msr-4096.pages.dev/signin">Sign in with device / fingerprint</a></p>
+<section class="hero" aria-labelledby="hero-title">
+<p class="badge">Licensed and original titles only</p>
+<h1 id="hero-title">MSR OTT</h1>
+<p>Movies and shows, made for your phone and home screen. Sign in to watch when titles open.</p>
+<p><a class="button" href="https://msr-4096.pages.dev/signin">Sign in with device / fingerprint</a>
+<button id="install-button" type="button">Install app</button></p>
+<p id="session-note" aria-live="polite">You are browsing as a guest. Sign in to watch.</p>
 </section>
-<section class="box" id="search-section" aria-labelledby="search-title">
-<h2 id="search-title">Search</h2>
-<form class="search-row" id="search-form">
+<section class="box" id="catalogue" aria-labelledby="catalogue-title">
+<h2 id="catalogue-title">Browse catalogue</h2>
+<form class="search-row" id="search-form" role="search">
 <input id="search" type="search" placeholder="Search movies, shows and categories" aria-label="Search">
 <button type="submit">Search</button>
+<button id="clear-search" type="button">Clear</button>
 </form>
-<p class="status" id="search-status" aria-live="polite">Search filters the category boxes below. No catalogue is connected yet.</p>
-</section>
-<section id="categories" aria-labelledby="categories-title">
-<h2 id="categories-title">Categories</h2>
-<div class="grid">
-<article class="card" data-category="movies"><h3>Movies</h3><p>Licensed movies will appear here after sign-in.</p><button type="button" data-browse="Movies">Browse Movies</button></article>
-<article class="card" data-category="shows"><h3>Shows</h3><p>Licensed shows will appear here after sign-in.</p><button type="button" data-browse="Shows">Browse Shows</button></article>
-<article class="card" data-category="live"><h3>Live</h3><p>Licensed live channels will appear here after sign-in.</p><button type="button" data-browse="Live">Browse Live</button></article>
-<article class="card" data-category="kids"><h3>Kids</h3><p>Family-safe licensed titles will appear here after sign-in.</p><button type="button" data-browse="Kids">Browse Kids</button></article>
+<div class="chips" role="group" aria-label="Categories">
+<button type="button" data-browse="all">All</button>
+<button type="button" data-browse="original">Originals</button>
+<button type="button" data-browse="licensed">Licensed</button>
+<button type="button" data-browse="film">Films</button>
+<button type="button" data-browse="series">Series</button>
 </div>
-<p class="status" id="category-status" aria-live="polite">Choose a category to see its honest status.</p>
+<p id="result-count" aria-live="polite"></p>
+<div class="cards" id="cards">
+<article class="card" data-kind="original series" data-search="msr originals our first show series drama" data-title="Our First Show" data-meta="MSR Original - Series - Coming soon" data-desc="Our own produced series, made by us. New episodes are on the way.">
+<p class="badge">MSR Original</p><h3>Our First Show</h3><p>Series - Coming soon</p>
+<button type="button" data-detail>View title</button></article>
+<article class="card" data-kind="original film" data-search="msr originals our first film movie" data-title="Our First Film" data-meta="MSR Original - Film - Coming soon" data-desc="Our own produced film, made by us.">
+<p class="badge">MSR Original</p><h3>Our First Film</h3><p>Film - Coming soon</p>
+<button type="button" data-detail>View title</button></article>
+<article class="card" data-kind="licensed film" data-search="licensed movies films collection" data-title="Licensed Movies" data-meta="Licensed - Films - Coming soon" data-desc="Licensed films will appear here as agreements open.">
+<p class="badge">Licensed</p><h3>Licensed Movies</h3><p>Films - Coming soon</p>
+<button type="button" data-detail>View title</button></article>
+<article class="card" data-kind="licensed series" data-search="licensed shows series collection" data-title="Licensed Shows" data-meta="Licensed - Series - Coming soon" data-desc="Licensed series will appear here as agreements open.">
+<p class="badge">Licensed</p><h3>Licensed Shows</h3><p>Series - Coming soon</p>
+<button type="button" data-detail>View title</button></article>
+</div>
+<p id="empty-state" hidden>No titles match your search yet. Try another word or clear the search.</p>
+</section>
+<section class="box" id="originals" aria-labelledby="originals-title">
+<h2 id="originals-title">MSR Originals</h2>
+<p>Our own produced videos and shows, made by us and owned by us.</p>
+<button type="button" data-browse="original">See originals</button>
+</section>
+<section class="box" id="licensed" aria-labelledby="licensed-title">
+<h2 id="licensed-title">Licensed titles</h2>
+<p>Films and shows shown under licence, by region and release window.</p>
+<button type="button" data-browse="licensed">See licensed titles</button>
+</section>
+<section class="box" id="detail" aria-labelledby="detail-title">
+<h2 id="detail-title">Title details</h2>
+<p id="detail-meta">Choose a title above to see details here.</p>
+<p id="detail-desc"></p>
+<button id="watch-button" type="button">Watch</button>
+<button id="watchlist-button" type="button">Add to watchlist</button>
 </section>
 <section class="box" id="player" aria-labelledby="player-title">
-<h2 id="player-title">Video player</h2>
-<div class="player-box"><p>Playback is locked. MSR 4096 session not connected yet.</p></div>
-<p>Playback uses signed, expiring URLs after MSR 4096 sign-in. Continue watching will appear here.</p>
-<button type="button" id="play-button">Play</button>
-<p class="status" id="player-status" aria-live="polite">Press Play to check playback status.</p>
+<h2 id="player-title">Player</h2>
+<div class="player-screen" role="img" aria-label="Player screen, nothing playing yet">Nothing playing yet</div>
+<p id="player-status" aria-live="polite">Choose a title and press Play. Titles open after sign-in and release.</p>
+<button id="play-button" type="button">Play</button>
+<button id="pause-button" type="button">Pause</button>
 </section>
 <section class="box" id="admin" aria-labelledby="admin-title">
-<h2 id="admin-title">Admin upload preview</h2>
-<p>Admin upload preview note: owner-only upload, rights check and audit log are required before publishing.</p>
-<button type="button" id="admin-button">Admin upload preview (owner only)</button>
-<p class="status" id="admin-status" aria-live="polite">Press the preview button to see the upload status. Nothing is uploaded from this public page.</p>
+<h2 id="admin-title">Owner preview</h2>
+<p>Owner sign-in is required for catalogue management.</p>
+<button id="admin-button" type="button">Open owner preview</button>
+<p id="admin-status" aria-live="polite"></p>
 </section>
 </main>
 <footer class="footer">
-<p>MSR OTT - Protected by MSR 4096 - Licensed content only.</p>
-<p><a href="#home">Back to top</a></p>
+<p>MSR OTT - Licensed and original titles only.</p>
+<nav aria-label="Footer"><a href="#home">Home</a> <a href="#catalogue">Browse</a> <a href="#originals">Originals</a> <a href="https://msr-4096.pages.dev/signin">Sign in</a></nav>
 </footer>
-<script>
-(function () {
-  var cards = Array.prototype.slice.call(document.querySelectorAll('[data-category]'));
-  var searchStatus = document.getElementById('search-status');
-  var categoryStatus = document.getElementById('category-status');
-  function filterCards(query) {
-    var q = query.trim().toLowerCase();
-    var shown = 0;
-    cards.forEach(function (card) {
-      var match = !q || card.textContent.toLowerCase().indexOf(q) !== -1;
-      card.hidden = !match;
-      if (match) { shown += 1; }
-    });
-    return shown;
-  }
-  document.getElementById('search-form').addEventListener('submit', function (event) {
-    event.preventDefault();
-    var query = document.getElementById('search').value;
-    var shown = filterCards(query);
-    searchStatus.textContent = query.trim()
-      ? shown + ' category box(es) match "' + query.trim() + '". No catalogue is connected yet, so no titles can be shown.'
-      : 'Type a word first, for example Movies. Search filters the category boxes below.';
-    document.getElementById('categories').scrollIntoView({ behavior: 'smooth' });
-  });
-  document.querySelectorAll('[data-browse]').forEach(function (button) {
-    button.addEventListener('click', function () {
-      var name = button.getAttribute('data-browse');
-      cards.forEach(function (card) {
-        card.classList.toggle('is-selected', card.getAttribute('data-category') === name.toLowerCase());
-        card.hidden = false;
-      });
-      categoryStatus.textContent = name + ' selected. No licensed ' + name.toLowerCase() + ' catalogue is connected yet, and playback stays locked until the private core verifies a real session.';
-    });
-  });
-  document.getElementById('play-button').addEventListener('click', function () {
-    document.getElementById('player-status').textContent = 'Playback cannot start: MSR 4096 session not connected yet. Sign in with device / fingerprint first; this page does not claim you are signed in.';
-  });
-  document.getElementById('admin-button').addEventListener('click', function () {
-    document.getElementById('admin-status').textContent = 'Preview only: owner-only upload is not connected on this public page. Nothing was uploaded. Rights check and audit log are required before publishing.';
-  });
-})();
-</script>
+<script src="app.js" defer></script>
 </body>
 </html>
