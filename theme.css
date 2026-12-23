@@ -35,3 +35,17 @@ main { width: min(1120px, 100%); margin: 0 auto; padding: 24px 5% 40px; }
   .search-row { flex-direction: column; }
   .search-row .button, .search-row button, .hero .button { width: 100%; }
 }
+/* End-level additions: cards, chips, player, phone-first */
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 16px; margin: 16px 0 28px; }
+.card[hidden] { display: none !important; }
+.chips { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0; }
+.player-screen { aspect-ratio: 16 / 9; display: grid; place-items: center; text-align: center; background: #050814; border: 1px dashed #41538c; border-radius: 12px; padding: 20px; margin-bottom: 16px; }
+.footer nav a { margin: 0 8px; }
+@media (max-width: 640px) {
+  .cards { grid-template-columns: 1fr; }
+  .chips button { flex: 1 1 30%; }
+  body { padding-bottom: env(safe-area-inset-bottom); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
