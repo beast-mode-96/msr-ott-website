@@ -1,3 +1,4 @@
+import { createMsrIntegration, ALLOWED_ACTIONS } from "./msr-integration.mjs";
 // OTT 96 — public single-person core/API client contract.
 // Public contract only: the protection core, its formula and all
 // customer data are private and are never included or implied here.
@@ -47,7 +48,7 @@ export function oneLoginDescriptor({ username } = {}) {
 export function freshApprovalDescriptor({ username, action, target } = {}) {
   const a = String(action || "");
   const t = String(target || "");
-  if (!/^[a-z0-9][a-z0-9-]{1,63}$/.test(a)) throw new ClientError("bad_action");
+  if (!/^[a-z0-9][a-z0-9-]{1,63}$/.test(a) || !ALLOWED_ACTIONS.includes(a)) throw new ClientError("bad_action");
   if (!/^[A-Za-z0-9][A-Za-z0-9._-]{1,127}$/.test(t)) throw new ClientError("bad_target");
   return Object.freeze({ product: PRODUCT.id, username: usernameOf(username),
     action: a, target: t, freshConfirmationRequired: true,
@@ -64,6 +65,7 @@ export const SUITES = Object.freeze(["96-SYM-1","96-SIG-H1","96-KEM-H1","96-AUTH
 // Sealed envelope validator: a device-sealed record syncs only as
 // ciphertext, a wrapped key, public metadata and an opaque ref.
 // Any plaintext or secret field is refused.
+// Legacy local descriptor; use client.msr.validateServerEnvelope for the live wire shape.
 export function validateSealedEnvelope(env) {
   if (!env || typeof env !== "object" || Array.isArray(env))
     throw new ClientError("bad_envelope");
@@ -99,9 +101,9 @@ export async function selfCheck({ fetchImpl = globalThis.fetch } = {}) {
       ? "Your 96 protection is on."
       : "Your 96 protection is on. Final checks are still running." });
 }
-export function createClient({ username } = {}) {
+export function createClient({ username, fetchImpl } = {}) {
   const u = usernameOf(username);
-  return Object.freeze({ product: PRODUCT, tier: TIER, username: u,
+  return Object.freeze({ msr: createMsrIntegration({username:u,fetchImpl}), product: PRODUCT, tier: TIER, username: u,
     oneLogin: oneLoginDescriptor({ username: u }),
     freshApproval: (args) => freshApprovalDescriptor({ ...args, username: u }),
     validateSealedEnvelope, selfCheck: (args) => selfCheck(args) });

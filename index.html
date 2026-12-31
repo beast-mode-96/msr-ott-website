@@ -27,10 +27,10 @@
 <section class="hero" aria-labelledby="hero-title">
 <p class="badge">Licensed and original titles only</p>
 <h1 id="hero-title">MSR OTT</h1>
-<p>Movies and shows, made for your phone and home screen. Sign in to watch when titles open.</p>
+<p>Movies and shows, made for your phone and home screen. Browse coming-soon titles; playback opens only after verified rights and service integration.</p>
 <p><a class="button" href="https://msr-4096.pages.dev/signin">Sign in with device / fingerprint</a>
 <button id="install-button" type="button">Install app</button></p>
-<p id="session-note" aria-live="polite">You are browsing as a guest. Sign in to watch.</p>
+<p id="session-note" aria-live="polite">Browsing as a guest. Playback is not yet available.</p>
 </section>
 <section class="box" id="catalogue" aria-labelledby="catalogue-title">
 <h2 id="catalogue-title">Browse catalogue</h2>
@@ -78,7 +78,8 @@
 <p id="detail-meta">Choose a title above to see details here.</p>
 <p id="detail-desc"></p>
 <button id="watch-button" type="button">Watch</button>
-<button id="watchlist-button" type="button">Add to watchlist</button>
+<button id="watchlist-button" type="button">Add/remove from tab watchlist</button>
+<h3>Your tab watchlist</h3><p id="watchlist-count" aria-live="polite">Nothing saved in this tab</p><ul id="watchlist-items"></ul><button id="clear-watchlist" type="button">Clear watchlist</button>
 </section>
 <section class="box" id="player" aria-labelledby="player-title">
 <h2 id="player-title">Player</h2>
@@ -98,6 +99,6 @@
 <p>MSR OTT - Licensed and original titles only.</p>
 <nav aria-label="Footer"><a href="#home">Home</a> <a href="#catalogue">Browse</a> <a href="#originals">Originals</a> <a href="https://msr-4096.pages.dev/signin">Sign in</a></nav>
 <p><a href="help.html">How it works</a> · <a href="privacy.html">Privacy</a></p></footer>
-<script src="app.js" defer></script>
+<script src="app.js?v=2" defer></script>
 </body>
 </html>
