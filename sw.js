@@ -11,5 +11,10 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('fetch', (e) => {
  const req=e.request;
  if (req.method !== 'GET' || req.headers.has('range') || req.headers.has('authorization') || !SHELL.includes(req.url)) return;
- e.respondWith(fetch(req).catch(()=>caches.open(CACHE).then(c=>c.match(req.url))));
+ e.respondWith(fetch(req).then(res => {
+   if (!res.ok) {
+     return caches.open(CACHE).then(c => c.match(req.url).then(cached => cached || Response.error()));
+   }
+   return res;
+ }).catch(() => caches.open(CACHE).then(c => c.match(req.url).then(cached => cached || Response.error()))));
 });

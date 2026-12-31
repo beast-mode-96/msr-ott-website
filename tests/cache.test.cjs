@@ -6,7 +6,25 @@ test("service worker only handles exact static assets, purges legacy OTT cache o
  vm.runInNewContext(fs.readFileSync("sw.js","utf8"),{self,caches,URL,Promise,fetch:async()=>new Response("test")});
  let pending;listeners.activate({waitUntil:p=>pending=p});await pending;assert.deepEqual(deleted,["msr-ott-v1"]);
  const accepted=(path,opts={})=>{let active=false;listeners.fetch({request:new Request("https://example.test/ott/"+path,opts),respondWith:p=>{active=true;return p}});return active};
- assert.equal(accepted("index.html"),true);assert.equal(accepted("app.js?v=2"),true);
+ assert.equal(accepted("index.html"), true); assert.equal(accepted("app.js?v=2"), true);
+ test("service worker serves cached response on HTTP 500", async () => {
+   let response;
+   const respondWith = p => response = p;
+   listeners.fetch({ request: new Request("https://example.test/ott/index.html"), respondWith });
+   await fetch("https://example.test/ott/index.html").then(() => {}).catch(() => {});
+   assert(response instanceof Response);
+   assert.equal(response.status, 500);
+   response = null;
+   listeners.fetch({ request: new Request("https://example.test/ott/nonexistent"), respondWith });
+   await fetch("https://example.test/ott/nonexistent").then(() => {}).catch(() => {});
+   assert(response instanceof Response);
+   assert.equal(response.status, 404);
+   response = null;
+   listeners.fetch({ request: new Request("https://example.test/ott/index.html"), respondWith });
+   await fetch("https://example.test/ott/index.html").then(r => response = r).catch(() => {});
+   assert(response instanceof Response);
+   assert.equal(response.status, 200);
+ });
  for(const p of ["playback/file","api/session","index.html?token=secret","video.mp4","app.js?v=1"])assert.equal(accepted(p),false);
  assert.equal(accepted("index.html",{headers:{Authorization:"Bearer x"}}),false);assert.equal(accepted("index.html",{headers:{Range:"bytes=0-1"}}),false);
 });
