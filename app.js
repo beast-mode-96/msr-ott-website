@@ -8,6 +8,15 @@
   var countEl = document.querySelector('#result-count');
   var activeKind = 'all';
   var selectedTitle = '';
+  var watchlist = new Set(); // tab-only, no account history or persistent storage
+  function renderWatchlist() {
+    var list=document.querySelector('#watchlist-items'); if(!list)return;
+    list.replaceChildren();
+    for(var title of watchlist){var li=document.createElement('li');li.textContent=title;list.append(li)}
+    document.querySelector('#watchlist-count').textContent=watchlist.size ? watchlist.size+' saved in this tab' : 'Nothing saved in this tab';
+  }
+  document.querySelector('#clear-watchlist').addEventListener('click',function(){watchlist.clear();renderWatchlist()});
+  window.addEventListener('pagehide',function(){watchlist.clear();renderWatchlist()});
   function normalize(s) {
     return (s || '').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
   }
@@ -62,7 +71,7 @@
     var el = document.querySelector('#player-status');
     if (el) el.textContent = msg;
   }
-  var honest = 'This title is coming soon. Sign in and we will open it at release.';
+  var honest = 'This title is coming soon. Playback is unavailable until rights and the verified service are connected.';
   var watchBtn = document.querySelector('#watch-button');
   if (watchBtn) watchBtn.addEventListener('click', function () {
     playerMessage(selectedTitle ? selectedTitle + ': ' + honest : 'Choose a title first. ' + honest);
@@ -74,12 +83,16 @@
   if (pauseBtn) pauseBtn.addEventListener('click', function () { playerMessage('Nothing is playing yet.'); });
   var watchlistBtn = document.querySelector('#watchlist-button');
   if (watchlistBtn) watchlistBtn.addEventListener('click', function () {
-    playerMessage(selectedTitle ? selectedTitle + ' noted for your watchlist after sign-in.' : 'Choose a title first, then add it to your watchlist.');
+    if(!selectedTitle){playerMessage('Choose a title first.');return;}
+    if(!cards.some(function(c){return c.dataset.title===selectedTitle}))return;
+    if(watchlist.has(selectedTitle))watchlist.delete(selectedTitle);else watchlist.add(selectedTitle);
+    renderWatchlist();
+    playerMessage(watchlist.has(selectedTitle)?'Saved in this tab only.':'Removed from this tab.');
   });
   var adminBtn = document.querySelector('#admin-button');
   if (adminBtn) adminBtn.addEventListener('click', function () {
     var el = document.querySelector('#admin-status');
-    if (el) el.textContent = 'Owner sign-in is required. Please sign in with the owner account.';
+    if (el) el.textContent = 'Owner upload is unavailable until the verified rights, identity and storage service is connected.';
   });
   var installPrompt = null;
   window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); installPrompt = e; });
@@ -88,7 +101,7 @@
     if (installPrompt) { installPrompt.prompt(); installPrompt = null; }
     else playerMessage('To install: open your browser menu and choose Add to Home Screen.');
   });
-  applyFilter();
+  applyFilter(); renderWatchlist();
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
       navigator.serviceWorker.register('sw.js').catch(function () {});
